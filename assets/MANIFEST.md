@@ -25,10 +25,17 @@ Sections 3–4 have no Figma source (screenshot-only), so every illustration/ico
 | icon-check (×4) | 3 | 1:1 | 24×24 | SVG/PNG | needed |
 | karma-boomerang-icon | 3 | 210:165 | 210×165 | PNG/WebP | needed |
 | before-after-bridge-scene | 3 | 1415:300 | full-width | PNG/WebP | needed |
-| icon-understands-community | 4 | 1:1 | 96×96 | SVG/PNG | needed |
-| icon-finds-conversations | 4 | 1:1 | 96×96 | SVG/PNG | needed |
-| icon-contributes-answers | 4 | 1:1 | 96×96 | SVG/PNG | needed |
-| icon-earns-trust | 4 | 1:1 | 96×96 | SVG/PNG | needed |
+
+Section 4 was rebuilt as an accordion (handoff component from a different project, no Figma
+frame — see `design/tokens.md` note). It reuses the icons above at chip size instead of needing
+new exports:
+
+| Slot (`data-asset`) | Section | Aspect | Desktop rendered | Format | Status |
+|---|---|---|---|---|---|
+| icon-map-pin (Understands the community) | 4 | 1:1 | 20×20 in 44×44 chip | SVG (existing) | resolved |
+| icon-search (Finds conversations) | 4 | 1:1 | 20×20 in 44×44 chip | SVG (existing) | resolved |
+| icon-chat (Contributes answers) | 4 | 1:1 | 20×20 in 44×44 chip | SVG (existing) | resolved |
+| icon-shield (Earns trust) | 4 | 1:1 | 20×20 in 44×44 chip | SVG (existing) | resolved |
 
 ## Export notes
 

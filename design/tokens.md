@@ -96,10 +96,17 @@ One-offs (present in the design but off-scale — keep them, don't round):
 | Token | Value |
 |---|---|
 | `--radius-sm` | 4px (section-2 bullet icon box) |
-| `--radius-md` | *(no medium-radius element in sections 1–2 yet)* |
+| `--radius-md` | 12px (section-4 accordion icon-chip) <!-- resolved: sourced from the handoff component reused for section 4's accordion cards, not a Figma frame — see note below --> |
+| `--radius-lg` | 24px (section-4 accordion card) <!-- new, same source as --radius-md --> |
 | `--radius-pill` | 90px (both CTA buttons) |
 | `--border-width` | 0.5px (button border only) |
 | `--shadow-button` | `0 2px 0 rgba(30, 22, 15, 0.13)` <!-- new: renamed from --shadow-card since the only shadow seen so far is on buttons, not cards --> |
+
+**Note on section 4:** section 4 was rebuilt around an interactive accordion component handed off
+from a different project (no Figma frame or reference screenshot backs it — `reference/section-04-desktop.webp`
+no longer reflects the built markup). Its colors/spacing were remapped onto existing tokens above
+rather than importing the source component's own values; `--radius-md`/`--radius-lg` are the only
+genuinely new values, since nothing in the existing scale covered a 12px/24px radius.
 
 ## Needs confirmation
 

@@ -38,6 +38,8 @@
 
   /* Radii, borders, shadows */
   --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
   --radius-pill: 90px;
   --border-width: 0.5px;
   --shadow-button: 0 2px 0 rgba(30, 22, 15, 0.13);
