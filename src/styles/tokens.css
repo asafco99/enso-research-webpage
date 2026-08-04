@@ -16,16 +16,19 @@
   --neutral-1000: #000000;
   --accent-500: #C8351F;
   --gold-500: #F9D780;
+  --green-500: #199F59;
 
   /* Color — semantic */
   --color-bg-base: var(--neutral-000);
   --color-bg-inverse: var(--neutral-900);
+  --color-bg-raised: #F7EFE9;
   --color-text-primary: var(--neutral-900);
   --color-text-inverse: #FFFFFF;
   --color-text-muted: var(--neutral-300);
   --color-text-nav: var(--neutral-1000);
   --color-accent: var(--accent-500);
   --color-cta-bg: var(--gold-500);
+  --color-success: var(--green-500);
   --color-border: rgba(30, 22, 15, 0.4);
 
   /* Typography */

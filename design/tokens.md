@@ -35,6 +35,7 @@ via `get_design_context` on both frames.
 | `--neutral-300` | `#D1D1D1` <!-- new: muted body/lede/list text on the dark section-2 background --> |
 | `--accent-500` | `#C8351F` |
 | `--gold-500` | `#F9D780` |
+| `--green-500` | `#199F59` <!-- new, section 3: checkmark fill. Pixel-sampled from reference/section-03-desktop.webp (4 independent checkmark samples, consistent to within 4 units per channel) since there's no Figma source for sections 3–4 --> |
 
 ## Color — semantic
 
@@ -42,7 +43,8 @@ via `get_design_context` on both frames.
 |---|---|---|
 | `--color-bg-base` | `var(--neutral-000)` | section 1 background |
 | `--color-bg-inverse` | `var(--neutral-900)` | section 2 background <!-- new: needed once a second, dark section exists --> |
-| `--color-bg-raised` | | cards, panels — **still unconfirmed**, no raised surface in sections 1–2 |
+| `--color-bg-raised` | `#F7EFE9` | section 4's bottom banner card. **Resolved this pass** — pixel-sampled from reference/section-04-desktop.webp (2 samples, consistent), distinct from `--neutral-000` |
+| `--color-success` | `var(--green-500)` | section-3 checkmark icons <!-- new --> |
 | `--color-text-primary` | `var(--neutral-900)` | heading + body copy on light backgrounds (section 1) |
 | `--color-text-inverse` | `#FFFFFF` | H2 on section 2's dark background <!-- new --> |
 | `--color-text-muted` | `var(--neutral-300)` | lede + list copy on section 2's dark background |
@@ -69,7 +71,7 @@ body -2%, CTA +3%) when divided by its font-size, confirming the two sources agr
 | Body (hero body / section 2 list) | DM Sans | Regular | 15px | 1.4 | -0.3px (-2%) |
 | Caption | — n/a in sections 1–2 — | | | | |
 | Button / CTA | JetBrains Mono | Regular | 11px | 1 (`line-height: normal`/none) | 0.33px (+3%) |
-| Eyebrow / label | — n/a in sections 1–2 — | | | | |
+| Eyebrow / label | JetBrains Mono | Bold | 12px | normal | 0.36px (+3%) | <!-- reuses nav-link size/family; sampled ~12.5px via pixel calibration on section-03 screenshot -->
 | Nav link | JetBrains Mono | Regular | 12px | normal | 0.36px (+3%) |
 
 ## Spacing scale
@@ -87,6 +89,7 @@ One-offs (present in the design but off-scale — keep them, don't round):
 | Nav menu item-to-item gap | 50px |
 | Section-2 container gap (content column ↔ media column) | 36px |
 | Section-2 bullet icon ↔ text gap | 10px |
+| Section-4 numbered badge diameter | 24px (reuses section-2's 24px icon-box size) |
 
 ## Radii, borders, shadows
 
@@ -102,6 +105,6 @@ One-offs (present in the design but off-scale — keep them, don't round):
 
 1. ~~Is 1200px the content width, or the outer width including gutters?~~ **Resolved:** content width, confirmed by frame math above.
 2. ~~Do adjacent section paddings stack or collapse?~~ **Resolved for sections 1–2:** moot — sections use padding, not margin, so no collapse behavior applies. Revisit if a later section relies on margin.
-3. `--color-bg-raised`, `--radius-md`: no example exists yet in sections 1–2; fill in once a section uses them.
+3. ~~`--color-bg-raised`~~ **Resolved:** `#F7EFE9`, pixel-sampled from section 4's banner (see GUESSES.md for method). `--radius-md` still unconfirmed.
 4. `--neutral-1000` (`#000000`, nav link color) reads as a near-duplicate of `--neutral-900` (`#1E160F`) — worth asking the designer whether this is intentional or a one-off inconsistency.
 5. `--gutter` (24/16px) and `--grid-columns`/`--grid-gap` were not re-verified against `get_design_context` this pass (sections 1–2 don't expose a visible multi-column grid) — still carried over from the earlier session unchanged.
