@@ -17,7 +17,10 @@ img {
 
 .container {
   width: 100%;
-  max-width: var(--container-max);
+  /* max-width includes the gutter so the *content* caps at exactly
+     --container-max (1200px, confirmed against the Figma frame) once the
+     viewport is wide enough — not 1200px minus the gutter. */
+  max-width: calc(var(--container-max) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -38,18 +41,99 @@ img {
   letter-spacing: 0.33px;
   text-decoration: none;
   white-space: nowrap;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 rgba(30, 22, 15, 0.13);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 0 rgba(30, 22, 15, 0.13);
 }
 
 /* Section 1 — Hero */
 
 .hero {
+  position: relative;
+  overflow: hidden;
   background: var(--color-bg-base);
-  padding-inline: var(--section-px);
 }
 
 .hero__inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
+}
+
+.hero__grid {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 0.12px);
+  transform: translate(-50%, -50%);
+  width: 1726px;
+  height: 1014px;
+  z-index: 0;
+}
+
+.hero__grid-tile {
+  position: absolute;
+  top: 93px;
+  width: 1081.677px;
+  height: 834.84px;
+}
+
+.hero__grid-tile--a {
+  left: 942.8px;
+}
+
+.hero__grid-tile--b {
+  left: -138.88px;
+}
+
+.hero__grid-hori {
+  position: absolute;
+  left: 0;
+  top: 19.4px;
+  width: 1081.677px;
+  height: 809.275px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__grid-hori img {
+  width: 809.275px;
+  height: 1081.68px;
+  transform: rotate(-90deg);
+}
+
+.hero__grid-verti {
+  position: absolute;
+  left: 33.5px;
+  top: 0;
+  height: 834.84px;
+}
+
+.hero__grid-tile--a .hero__grid-verti {
+  width: 1040.24px;
+}
+
+.hero__grid-tile--a .hero__grid-verti img {
+  width: 1040.24px;
+  height: 834.84px;
+}
+
+.hero__grid-tile--b .hero__grid-verti {
+  width: 1807.31px;
+}
+
+.hero__grid-tile--b .hero__grid-verti img {
+  width: 1807.31px;
+  height: 834.84px;
 }
 
 .nav {
@@ -116,6 +200,9 @@ img {
 .hero__asset {
   width: 477px;
   height: auto;
+  /* Figma: H1 box height 130px, image starts at y=109 within the same
+     parent — a 21px overlap, not a real gap. */
+  margin-top: -21px;
 }
 
 .hero__body {
@@ -138,7 +225,7 @@ img {
 
 .problem {
   background: var(--color-bg-inverse);
-  padding: var(--section-py) var(--section-px);
+  padding-block: var(--section-py);
 }
 
 .problem__inner {
