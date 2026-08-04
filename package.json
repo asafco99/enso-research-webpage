@@ -1,0 +1,16 @@
+{
+  "name": "enso-research-webpage",
+  "version": "1.0.0",
+  "description": "1. Copy the contents of this folder into your project root. 2. Fill in `design/tokens.md` and `design/content.md`. Or don't — run the    `design-token-extract` skill with your Figma frame selected and let Claude fill them,    then check its work. 3. Fill in the two `<!-- FILL IN -->` markers in `CLAUDE.md` (stack, container definition). 4. Export your Figma frames at 2x into `reference/` as `section-01-desktop.png` etc. 5. Install the screenshot tooling:",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright": "^1.62.1"
+  }
+}

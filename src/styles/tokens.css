@@ -1,0 +1,41 @@
+/* Generated from design/tokens.md — do not hand-edit values here without updating that file too. */
+
+:root {
+  /* Layout */
+  --container-max: 1200px;
+  --gutter: 24px;
+  --grid-columns: 12;
+  --grid-gap: 24px;
+  --section-py: 76px;
+  --section-px: 120px;
+
+  /* Color — primitives */
+  --neutral-000: #FAF4EC;
+  --neutral-300: #D1D1D1;
+  --neutral-900: #1E160F;
+  --neutral-1000: #000000;
+  --accent-500: #C8351F;
+  --gold-500: #F9D780;
+
+  /* Color — semantic */
+  --color-bg-base: var(--neutral-000);
+  --color-bg-inverse: var(--neutral-900);
+  --color-text-primary: var(--neutral-900);
+  --color-text-inverse: #FFFFFF;
+  --color-text-muted: var(--neutral-300);
+  --color-text-nav: var(--neutral-1000);
+  --color-accent: var(--accent-500);
+  --color-cta-bg: var(--gold-500);
+  --color-border: rgba(30, 22, 15, 0.4);
+
+  /* Typography */
+  --font-display: 'DM Sans', sans-serif;
+  --font-accent: 'Fraunces', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Radii, borders, shadows */
+  --radius-sm: 4px;
+  --radius-pill: 90px;
+  --border-width: 0.5px;
+  --shadow-button: 0 2px 0 rgba(30, 22, 15, 0.13);
+}
