@@ -1,4 +1,4 @@
-# Guesses — sections 1 & 2
+# Guesses
 
 Values below were **not** pulled directly from `get_design_context` or a labeled source, and were
 instead approximated. Everything else in these two sections came straight from Figma's measured
@@ -19,3 +19,23 @@ force an exact match.
 Figma specifies the icon's inset within its 24×24 red square as a percentage (~28.57% each side).
 I centered the icon with flexbox instead of replicating the exact percentage inset — visually
 equivalent at this size, but not sourced from a specific px value.
+
+## Sections 3 & 4 (screenshot-only, no Figma source)
+
+Pixel-sampled colors (green checkmark, section-4 banner bg) and calibrated font/badge sizes from
+`reference/section-03/04-desktop.webp` — see `design/tokens.md`. Real guesses below:
+
+**Red accents reused `--accent-500` instead of the raw sampled pixel.** Pixel sampling on the
+italic accents / "BEFORE" / "KARMA BOOMERANG" / warning icons landed 10-15% more saturated than
+`--accent-500` (#C8351F) — almost certainly webp compression, not a different intended color.
+Reused the existing token for consistency rather than introducing a near-duplicate red.
+
+**Banner border-radius (16px)** — no source to measure against; visually approximated.
+
+**Item/icon gaps and column widths in section 3's diagram** — spacing between the 4 before/after
+items and their column width (100px) is eyeballed to roughly match the reference proportions, not
+measured precisely.
+
+**Dashed connector lines and stepping-stone path (section 3) and the icon-to-icon dashed line
+(section 4) were not built** — these are part of the placeholdered illustration
+(`before-after-bridge-scene`, one icon placeholder per step) rather than reproduced in CSS.
