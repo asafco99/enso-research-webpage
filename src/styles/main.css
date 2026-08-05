@@ -381,6 +381,11 @@ img {
 .before-after__canvas {
   position: relative;
   width: 100%;
+  /* Establishes a block formatting context so .before-after__content's
+     margin (mobile card spacing) is contained within the canvas instead of
+     collapsing through it and leaking out as blank space before/after the
+     section (revealing the page's default white instead of --color-bg-base). */
+  overflow: hidden;
 }
 
 .before-after__bg {
@@ -597,7 +602,6 @@ img {
 @media (min-width: 1024px) {
   .before-after__canvas {
     aspect-ratio: 1200 / 720;
-    overflow: hidden;
   }
 
   .before-after__grid {
