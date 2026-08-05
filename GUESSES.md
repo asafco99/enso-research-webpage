@@ -89,14 +89,22 @@ lines-c/d.svg`) in case a properly-vignetted version gets revisited later.
 
 **Structural deviation from Figma's fixed-height flex box.** Figma's own frame is a hard
 `height: 800px` with the title + diagram flex-positioned inside it (top-anchored, with slack
-space below). Per `CLAUDE.md`'s no-fixed-heights rule, this was rebuilt as: the background image
-(`assets/background-image-before-after.png`, 2400×1600 = 3:2) sized via its own intrinsic
-`aspect-ratio` as a normal flowed element (establishing the section's ~800px height at 1200px
-container width organically, the same technique already used for `.problem__media img`), with
-the title + diagram diagram absolutely positioned on top of it as a genuine image overlay — the
-one case `CLAUDE.md` explicitly allows absolute positioning for layout. Verified pixel-for-pixel
-against `reference/section-03-desktop-new.png` and it lines up almost exactly (title position,
-label wrap points, and bottom cliff crop all match within 1-2px).
+space below). Per `CLAUDE.md`'s no-fixed-heights rule, this was rebuilt as: `.before-after__canvas`
+gets its shape from `aspect-ratio: 3/2` (2400×1600, ≈800px tall at the 1200px container width —
+proportional, not a fixed height), and the background image (`assets/background-image.png`) is
+`position: absolute; inset: 0; object-fit: cover` inside that canvas — a genuine image layer, not
+the element that drives the height. The title + diagram are a second absolutely-positioned layer
+on top. Both overlay layers are the one case `CLAUDE.md` explicitly allows absolute positioning
+for layout. Verified pixel-for-pixel against `reference/section-03-desktop-new.png` and it lines
+up almost exactly (title position, label wrap points, and bottom cliff crop all match within 1-2px).
+
+Splitting the canvas's aspect ratio from the image itself (rather than letting the image's own
+intrinsic size drive the box) is deliberate: it means a differently-shaped image — e.g. the
+already-supplied portrait mobile background, `assets/background-image-before-after-mobile.png`
+(1024×1536 = 2:3) — can swap in at a narrower breakpoint by changing the canvas's `aspect-ratio`
+in a media query, without the desktop math (padding-block, gap, column positions, all measured
+against the 3:2 canvas) shifting. That breakpoint swap is intentionally not done in this pass —
+see the note below.
 
 **Dashed connector lines built in CSS, not as SVG assets.** Figma's 6 dashed-line layers are all
 trivial `stroke="black" stroke-dasharray="4 4"` 1px lines. Reproduced as a `repeat-y` linear-
@@ -121,6 +129,10 @@ designer (a "before → after" diagram usually pairs 1:1 with the "Before" side'
 labels).
 
 **Desktop-only this pass.** All of the above uses fixed px values tuned to the 1200px container
-width. No mobile/tablet layout was attempted for this section — the responsive pass for section 3
-(including wiring up the already-provided `reference/background-image-before-after-mobile.png`)
-is being handled separately.
+width — confirmed explicitly with the requester before starting ("you have to do it on desktop
+first"). No mobile/tablet layout was attempted for this section; the diagram overlay (title,
+pills, six callouts, connector lines, flame) is unstyled below `1024px` and will render at its
+desktop size regardless of viewport. The mobile background asset
+(`assets/background-image-before-after-mobile.png`, moved into `assets/` this pass) is committed
+but not yet referenced anywhere — wiring it up, and building a stacked mobile diagram layout to
+go with it, is a follow-up pass.

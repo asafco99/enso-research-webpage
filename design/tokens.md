@@ -134,14 +134,19 @@ tokens, since nothing references them anymore.
 
 **Section 3 rebuilt this pass** from the real Figma frame (still `94:17423` within
 `94:15081`, now with actual "Before & After" content — background asset
-`assets/background-image-before-after.png`, supplied directly rather than exported via
+`assets/background-image.png`, supplied directly rather than exported via
 `get_design_context`). Figma's own frame is fixed at `height: 800px` and its inner
 content is centered inside that fixed box (a `flex-[1_0_0]` child of the 800px frame) —
-reproduced here instead as: the background image at its own intrinsic aspect ratio
-(2400×1600 = 3:2, ≈800px tall at the 1200px container width) establishes the section's
-height as a normal flowed element, with the title + diagram absolutely positioned on top
-of it as a genuine image overlay (`CLAUDE.md`'s exception to "no absolute positioning for
-layout") rather than copying Figma's fixed-height flex box directly.
+reproduced here instead as: `.before-after__canvas` holds the section's shape via
+`aspect-ratio: 3/2` (2400×1600, ≈800px tall at the 1200px container width — a proportional
+value, not a fixed height), with the background image itself `position: absolute; inset: 0`
+inside that box (`object-fit: cover`) rather than being the normal-flowed element that
+establishes the height. The title + diagram sit on top as a genuine image overlay
+(`CLAUDE.md`'s exception to "no absolute positioning for layout"). Separating the canvas's
+proportions from the image itself (rather than deriving one from the other) is what lets a
+differently-shaped mobile background (`assets/background-image-before-after-mobile.png`,
+1024×1536 = 2:3 portrait) swap in later without fighting the desktop aspect ratio — that
+swap is a follow-up pass; the canvas is desktop (`3/2`) only for now.
 
 Two further intentional deviations from the frame, both required by `CLAUDE.md`'s "no
 fixed heights" rule:

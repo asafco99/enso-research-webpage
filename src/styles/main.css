@@ -378,13 +378,15 @@ img {
 .before-after__canvas {
   position: relative;
   width: 100%;
+  aspect-ratio: 3 / 2;
 }
 
 .before-after__bg {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
+  height: 100%;
+  object-fit: cover;
 }
 
 .before-after__content {
