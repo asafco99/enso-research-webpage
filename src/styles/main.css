@@ -155,7 +155,7 @@ img {
 }
 
 .nav__menu {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 50px;
   list-style: none;
@@ -176,19 +176,19 @@ img {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-block: 76px;
+  padding-block: 48px;
 }
 
 .hero__claim {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 67px;
-  line-height: 65px;
-  letter-spacing: -2.01px;
+  font-size: 36px;
+  line-height: 38px;
+  letter-spacing: -1.08px;
   text-align: center;
   color: var(--color-text-primary);
-  max-width: 589px;
+  max-width: 320px;
 }
 
 .hero__claim em {
@@ -198,11 +198,13 @@ img {
 }
 
 .hero__asset {
-  width: 477px;
+  width: 100%;
+  max-width: 220px;
   height: auto;
-  /* Figma: H1 box height 130px, image starts at y=109 within the same
-     parent — a 21px overlap, not a real gap. */
-  margin-top: -21px;
+  /* Figma (desktop): H1 box height 130px, image starts at y=109 within the
+     same parent — a 21px overlap, not a real gap. Scaled down for smaller
+     breakpoints since there's no mobile comp to check the ratio against. */
+  margin-top: -10px;
 }
 
 .hero__body {
@@ -214,11 +216,11 @@ img {
   letter-spacing: -0.3px;
   text-align: center;
   color: var(--color-text-primary);
-  max-width: 386px;
+  max-width: 300px;
 }
 
 .hero__cta {
-  margin-top: 32px;
+  margin-top: 24px;
 }
 
 /* Section 2 — The problem */
@@ -230,7 +232,8 @@ img {
 
 .problem__inner {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   gap: 36px;
 }
 
@@ -247,9 +250,9 @@ img {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 46px;
-  line-height: 46px;
-  letter-spacing: -1.38px;
+  font-size: 30px;
+  line-height: 32px;
+  letter-spacing: -0.9px;
   color: var(--color-text-inverse);
 }
 
@@ -263,11 +266,11 @@ img {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 20px;
+  font-size: 16px;
   line-height: 1.4;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.32px;
   color: var(--color-text-muted);
-  max-width: 387px;
+  max-width: 480px;
 }
 
 .problem__list {
@@ -308,8 +311,7 @@ img {
 }
 
 .problem__media {
-  flex-shrink: 0;
-  width: 582px;
+  width: 100%;
 }
 
 .problem__media img {
@@ -325,9 +327,9 @@ img {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 46px;
-  line-height: 46px;
-  letter-spacing: -1.38px;
+  font-size: 30px;
+  line-height: 32px;
+  letter-spacing: -0.9px;
   text-align: center;
   color: var(--color-text-primary);
 }
@@ -362,96 +364,244 @@ img {
   color: var(--color-accent);
 }
 
-/* Sections 3 & 4 — shared "process" section shell + grid decoration */
+/* Section 3 — Before & After
+   Desktop-accurate values only (node 94:17423) — no mobile/tablet comp for this
+   diagram yet; that pass is handled separately. The background image establishes
+   the section's height via its own intrinsic aspect ratio (a normal flowed element,
+   same technique as .problem__media img), and the title + diagram are positioned on
+   top of it as a genuine overlay per CLAUDE.md's absolute-positioning exception. */
+
+.before-after {
+  background: var(--color-bg-base);
+}
+
+.before-after__canvas {
+  position: relative;
+  width: 100%;
+}
+
+.before-after__bg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+.before-after__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  padding-block: var(--section-py);
+}
+
+.before-after__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  max-width: 562px;
+  text-align: center;
+}
+
+.before-after__subhead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.4;
+  letter-spacing: -0.48px;
+  color: var(--neutral-1000);
+}
+
+.before-after__diagram {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.before-after__pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 90px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--color-border-callout);
+  border-radius: var(--radius-callout);
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.1;
+  letter-spacing: -0.3px;
+  color: var(--neutral-1000);
+  text-align: center;
+}
+
+.before-after__pill--before {
+  margin-top: 79px;
+  margin-left: 30px;
+}
+
+.before-after__pill--after {
+  margin-top: 75px;
+  margin-left: 31px;
+}
+
+.before-after__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 140px;
+  text-align: center;
+}
+
+.before-after__col p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.1;
+  letter-spacing: -0.3px;
+  color: var(--neutral-1000);
+}
+
+.before-after__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+}
+
+.before-after__icon--cross {
+  background: var(--color-accent);
+}
+
+.before-after__icon--check {
+  background: var(--color-success);
+}
+
+.before-after__line {
+  width: 1px;
+  flex-shrink: 0;
+  background-image: linear-gradient(var(--neutral-1000) 50%, transparent 50%);
+  background-size: 1px 8px;
+  background-repeat: repeat-y;
+}
+
+.before-after__col--1 {
+  padding-top: 30px;
+  gap: 19px;
+  margin-left: -20px;
+}
+
+.before-after__col--1 p {
+  width: 130px;
+}
+
+.before-after__col--1 .before-after__line {
+  height: 111px;
+}
+
+.before-after__col--2 {
+  padding-top: 82px;
+  gap: 15px;
+  margin-left: -55px;
+}
+
+/* Figma sets each label's own text-box width, which controls where it wraps —
+   narrower than the 140px column in several cases. Reproduced per-column rather
+   than left to the browser's default wrap at the full column width. */
+.before-after__col--2 p {
+  width: 82px;
+}
+
+.before-after__col--3 {
+  padding-top: 70px;
+  gap: 15px;
+  margin-left: -45px;
+}
+
+.before-after__col--2 .before-after__line,
+.before-after__col--3 .before-after__line,
+.before-after__col--4 .before-after__line,
+.before-after__col--5 .before-after__line,
+.before-after__col--6 .before-after__line {
+  height: 69px;
+}
+
+.before-after__flame {
+  flex-shrink: 0;
+  width: 285px;
+  margin-top: 8.5px;
+  margin-left: -32.5px;
+}
+
+.before-after__col--4 {
+  padding-top: 20px;
+  gap: 16px;
+  margin-left: -12.5px;
+}
+
+.before-after__col--5 {
+  padding-top: 28px;
+  gap: 16px;
+  margin-left: -20px;
+}
+
+.before-after__col--5 p {
+  width: 101px;
+}
+
+.before-after__col--6 {
+  padding-top: 40px;
+  gap: 16px;
+  margin-left: -20px;
+}
+
+.before-after__col--6 p {
+  width: 124px;
+}
+
+/* Sections 3 & 4 — shared "process" section shell */
 
 .process {
-  position: relative;
-  overflow: hidden;
   background: var(--color-bg-tan);
   padding-block: var(--section-py);
 }
 
-.process__grid {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  transform: translateX(-50%);
-  width: 1440px;
-  height: 100%;
-  z-index: 0;
-}
-
-.process__grid-tile {
-  position: absolute;
-  top: 57.36px;
-  width: 1081.677px;
-  height: 834.84px;
-}
-
-.process__grid-tile--a {
-  left: 679.8px;
-}
-
-.process__grid-tile--b {
-  left: -401.88px;
-}
-
-.process__grid-hori {
-  position: absolute;
-  left: 0;
-  top: 19.4px;
-  width: 1081.677px;
-  height: 809.275px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.process__grid-hori img {
-  width: 809.275px;
-  height: 1081.68px;
-  transform: rotate(-90deg);
-}
-
-.process__grid-verti {
-  position: absolute;
-  left: 33.5px;
-  top: 0;
-  width: 1040.244px;
-  height: 834.84px;
-}
-
-.process__grid-verti img {
-  width: 1040.244px;
-  height: 834.84px;
-}
-
 .process__container {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 60px;
+  gap: 32px;
 }
 
 .section-heading__accent--lg {
-  font-size: 48px;
+  font-size: 32px;
 }
 
 /* Section 4 process cards */
 
 .process__cards {
   display: flex;
+  flex-direction: column;
   align-items: stretch;
-  gap: 20px;
+  gap: 16px;
   width: 100%;
 }
 
 .process__card {
   flex: 1 0 0;
   min-width: 0;
-  padding: 30px 30px 40px;
+  padding: 24px 24px 32px;
   border-radius: var(--radius-lg);
   background: var(--color-bg-base);
 }
@@ -474,8 +624,8 @@ img {
 }
 
 .process__card-asset {
-  width: 204px;
-  height: 204px;
+  width: 140px;
+  height: 140px;
   object-fit: cover;
 }
 
@@ -483,9 +633,9 @@ img {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 32px;
+  font-size: 24px;
   line-height: normal;
-  letter-spacing: -0.96px;
+  letter-spacing: -0.72px;
   color: var(--color-text-primary);
 }
 
@@ -499,6 +649,252 @@ img {
   text-align: center;
   color: var(--color-text-primary);
   width: 100%;
+}
+
+/* Footer */
+
+.footer {
+  background: var(--color-bg-footer);
+  padding-top: var(--section-py);
+}
+
+.footer__top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 48px;
+  padding-bottom: 48px;
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.footer__logo img {
+  width: 80px;
+  height: auto;
+  /* No inverse-color export of the wordmark exists yet — the black asset is
+     recolored to white via filter rather than guessing at a new asset. */
+  filter: invert(1);
+}
+
+.footer__tagline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+  color: var(--color-text-muted);
+  max-width: 305px;
+}
+
+.footer__cols {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+
+.footer__col {
+  min-width: 0;
+}
+
+.footer__col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer__col-title {
+  margin: 0 0 24px;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.36px;
+  text-transform: uppercase;
+  color: var(--color-text-footer-label);
+}
+
+.footer__link {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: -0.3px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-block: 24px;
+  border-top: 1px solid var(--color-border-inverse);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.36px;
+  text-transform: uppercase;
+  color: var(--color-text-footer-label);
+}
+
+.footer__dot {
+  opacity: 0.6;
+}
+
+.footer__bottom-spacer {
+  display: none;
+  flex: 1 0 0;
+}
+
+.footer__bottom-link {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================================
+   Tablet — ≥768px
+   ============================================================ */
+
+@media (min-width: 768px) {
+  .nav__menu {
+    display: flex;
+  }
+
+  .hero__claim {
+    font-size: 48px;
+    line-height: 48px;
+    letter-spacing: -1.44px;
+    max-width: 420px;
+  }
+
+  .hero__asset {
+    max-width: 300px;
+    margin-top: -15px;
+  }
+
+  .hero__body {
+    max-width: 386px;
+  }
+
+  .hero__cta {
+    margin-top: 32px;
+  }
+
+  .problem__heading,
+  .section-heading {
+    font-size: 36px;
+    line-height: 38px;
+    letter-spacing: -1.08px;
+  }
+
+  .section-heading__accent--lg {
+    font-size: 38px;
+  }
+
+  .process__container {
+    gap: 40px;
+  }
+}
+
+/* ============================================================
+   Desktop — ≥1024px (restores the original desktop values)
+   ============================================================ */
+
+@media (min-width: 1024px) {
+  .hero__content {
+    padding-block: 76px;
+  }
+
+  .hero__claim {
+    font-size: 67px;
+    line-height: 65px;
+    letter-spacing: -2.01px;
+    max-width: 589px;
+  }
+
+  .hero__asset {
+    max-width: 477px;
+    margin-top: -21px;
+  }
+
+  .problem__inner {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .problem__heading,
+  .section-heading {
+    font-size: 46px;
+    line-height: 46px;
+    letter-spacing: -1.38px;
+  }
+
+  .problem__lede {
+    font-size: 20px;
+    letter-spacing: -0.4px;
+    max-width: 387px;
+  }
+
+  .problem__media {
+    flex-shrink: 0;
+    width: 582px;
+  }
+
+  .section-heading__accent--lg {
+    font-size: 48px;
+  }
+
+  .process__container {
+    gap: 60px;
+  }
+
+  .process__cards {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .process__card {
+    padding: 30px 30px 40px;
+  }
+
+  .process__card-asset {
+    width: 204px;
+    height: 204px;
+  }
+
+  .process__card-title {
+    font-size: 32px;
+    letter-spacing: -0.96px;
+  }
+
+  .footer__top {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 64px;
+    padding-bottom: 64px;
+  }
+
+  .footer__cols {
+    flex-direction: row;
+    gap: 64px;
+    width: auto;
+  }
+
+  .footer__bottom-spacer {
+    display: block;
+  }
 }
 
 /* Missing-asset placeholder (see CLAUDE.md) */

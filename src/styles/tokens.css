@@ -3,12 +3,26 @@
 :root {
   /* Layout */
   --container-max: 1200px;
-  --gutter: 24px;
+  --gutter: 16px;
   --grid-columns: 12;
   --grid-gap: 24px;
-  --section-py: 76px;
+  --section-py: 48px;
   --section-px: 120px;
+}
 
+@media (min-width: 768px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-py: 76px;
+  }
+}
+
+:root {
   /* Color — primitives */
   --neutral-000: #FAF4EC;
   --neutral-300: #D1D1D1;
@@ -16,21 +30,27 @@
   --neutral-1000: #000000;
   --accent-500: #C8351F;
   --gold-500: #F9D780;
+  --gold-300: #E2D0A1;
   --green-500: #199F59;
+  --green-600: #51B788;
   --tan-500: #EDE2C4;
 
   /* Color — semantic */
   --color-bg-base: var(--neutral-000);
   --color-bg-inverse: var(--neutral-900);
   --color-bg-tan: var(--tan-500);
+  --color-bg-footer: var(--neutral-1000);
   --color-text-primary: var(--neutral-900);
   --color-text-inverse: #FFFFFF;
   --color-text-muted: var(--neutral-300);
   --color-text-nav: var(--neutral-1000);
+  --color-text-footer-label: rgba(255, 255, 255, 0.4);
   --color-accent: var(--accent-500);
   --color-cta-bg: var(--gold-500);
-  --color-success: var(--green-500);
+  --color-success: var(--green-600);
   --color-border: rgba(30, 22, 15, 0.4);
+  --color-border-callout: var(--gold-300);
+  --color-border-inverse: rgba(255, 255, 255, 0.14);
 
   /* Typography */
   --font-display: 'DM Sans', sans-serif;
@@ -41,6 +61,7 @@
   --radius-sm: 4px;
   --radius-lg: 24px;
   --radius-pill: 90px;
+  --radius-callout: 10px;
   --border-width: 0.5px;
   --shadow-button: 0 2px 0 rgba(30, 22, 15, 0.13);
 }

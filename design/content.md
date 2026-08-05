@@ -27,14 +27,25 @@
 2. Trust is earned through consistent contribution, not advertising.
 3. Without karma, brands struggle to participate in the conversation.
 
-## Section 3 — Before & After (placeholder)
+## Section 3 — Before & After
 
-Temporary placeholder — the real Before & After content hasn't been designed yet. Figma
-node `94:16327`.
+Figma node `94:17423` ("before-after", within `94:15081`).
 
-**H2:** PLACEHOLDER BEFORE & AFTER SECTION
+**H2:** From friction to *pipeline*
 
-**CTA:** Read the research →
+**Subhead:** Give value. Earn karma. It comes back stronger.
+
+**Diagram labels — Before (left, red ✕):**
+1. Hard to find opportunities
+2. Hard to earn trust
+3. Hard to drive pipeline
+
+**Diagram labels — After (right, green ✓):**
+1. Find the right opportunities
+2. Build trust through value
+3. Build trust through value
+
+**Pills:** Before / After
 
 ## Section 4 — An AI agent that earns trust before it earns attention
 
