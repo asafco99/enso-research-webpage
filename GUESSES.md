@@ -45,22 +45,17 @@ for history.)*
 ## Sections 3 & 4 rebuild (real Figma frame this pass)
 
 Both sections now come from Figma (`94:15081` / `94:16327` / `94:16443`), so most values are
-exact measurements again. Two real guesses:
+exact measurements again. Card positions/widths/gaps were pixel-checked against
+`reference/section-04-desktop-new.png` and match exactly (120px/507px/527px/913px/933px/1320px
+edges line up in both). One real guess, now reverted:
 
-**Grid background vignette dropped.** Figma masks the shared grid-line background with a
+**Grid background decoration removed.** Figma masks the shared grid-line background with a
 radial gradient (SVG `radialGradient`, matrix-transformed ellipse ~117×56px centered on the
-frame) that fades the grid to solid tan away from center. Inverting that matrix by hand gave an
-ambiguous result — depending on how the affine transform is read, the visible region is either a
-tiny central patch or nearly the whole frame. Rather than guess, I cropped the actual Figma
-screenshot at both corners and the center: the grid lines are clearly and fairly uniformly
-visible in the corners, not faded out. Built the grid without any vignette layer (uniform
-visibility, same as the hero's grid) since that matches what the screenshot actually shows.
-
-**Process container height not centered/scaled from Figma.** In Figma, the "Grid Background"
-wrapper sits at `left:0, top:0` and exactly matches the 1440×800 frame (no centering transform,
-unlike the hero's grid). Since the built section is fluid-width and its height is content-driven
-(not a fixed 800px — see the no-fixed-heights note in `design/tokens.md`), the grid wrapper is
-centered horizontally (`left:50%; transform:translateX(-50%)`, fixed at Figma's 1440px reference
-width) and stretched to `height:100%` of the actual section rather than a fixed 800px, so it
-still covers section 4's taller (card-inclusive) content and section 3's shorter placeholder
-content reasonably well. The two tile positions inside keep their literal Figma px offsets.
+frame) that fades the grid to solid tan away from center — in practice this makes the grid read
+as barely-there in the actual design. A first attempt tried reproducing the grid without that
+vignette (uniform visibility, reasoning that both corners of the Figma screenshot showed some
+grid), but on the built page the `E2D0A1`-on-`#EDE2C4` lines read far more visible/busy than
+Figma's actual subtle result — flagged directly as looking bad. Rather than re-guess the
+vignette math a second time, the grid decoration has been pulled entirely for now (flat
+`--color-bg-tan` background only). The downloaded SVGs are left in `assets/grid/` (`hori/verti-
+lines-c/d.svg`) in case a properly-vignetted version gets revisited later.

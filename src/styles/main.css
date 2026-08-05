@@ -362,73 +362,14 @@ img {
   color: var(--color-accent);
 }
 
-/* Sections 3 & 4 — shared "process" section shell + grid decoration */
+/* Sections 3 & 4 — shared "process" section shell */
 
 .process {
-  position: relative;
-  overflow: hidden;
   background: var(--color-bg-tan);
   padding-block: var(--section-py);
 }
 
-.process__grid {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  transform: translateX(-50%);
-  width: 1440px;
-  height: 100%;
-  z-index: 0;
-}
-
-.process__grid-tile {
-  position: absolute;
-  top: 57.36px;
-  width: 1081.677px;
-  height: 834.84px;
-}
-
-.process__grid-tile--a {
-  left: 679.8px;
-}
-
-.process__grid-tile--b {
-  left: -401.88px;
-}
-
-.process__grid-hori {
-  position: absolute;
-  left: 0;
-  top: 19.4px;
-  width: 1081.677px;
-  height: 809.275px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.process__grid-hori img {
-  width: 809.275px;
-  height: 1081.68px;
-  transform: rotate(-90deg);
-}
-
-.process__grid-verti {
-  position: absolute;
-  left: 33.5px;
-  top: 0;
-  width: 1040.244px;
-  height: 834.84px;
-}
-
-.process__grid-verti img {
-  width: 1040.244px;
-  height: 834.84px;
-}
-
 .process__container {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;

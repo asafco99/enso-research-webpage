@@ -29,7 +29,7 @@ slots.
 | asset-01 (Discover) | 4 | 1:1 | 204×204 | `assets/asset-01.png`, provided directly (612×612, exact 3x match for Figma's 204px layer) | PNG | resolved |
 | asset-02 (Contribute) | 4 | 1:1 | 204×204 | `assets/asset-02.png`, provided directly (612×612, exact 3x match) | PNG | resolved |
 | asset-03 (Grow) | 4 | 1:1 | 204×204 | `assets/asset-03.png`, provided directly (612×612, exact 3x match) | PNG | resolved |
-| grid background (hori/verti, ×2 tiles) | 3 & 4 (shared) | — | full-bleed decorative | `assets/grid/hori-lines-c/d.svg`, `verti-lines-c/d.svg`, downloaded from Figma (`get_design_context` asset URLs on node 94:16443) — same technique as the hero's grid, retinted (`#E2D0A1` stroke vs. hero's `#F2EBE2`) to sit on the new tan background | SVG | resolved |
+| grid background (hori/verti, ×2 tiles) | 3 & 4 (shared) | — | full-bleed decorative | `assets/grid/hori-lines-c/d.svg`, `verti-lines-c/d.svg`, downloaded from Figma (`get_design_context` asset URLs on node 94:16443) | SVG | **not in use** — pulled from the build (see `GUESSES.md`): without Figma's radial-gradient vignette the grid read far too visible/busy against the tan background. Files kept for a future pass that reproduces the vignette properly. |
 
 ## Export notes
 
