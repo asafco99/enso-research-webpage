@@ -17,11 +17,12 @@
   --accent-500: #C8351F;
   --gold-500: #F9D780;
   --green-500: #199F59;
+  --tan-500: #EDE2C4;
 
   /* Color — semantic */
   --color-bg-base: var(--neutral-000);
   --color-bg-inverse: var(--neutral-900);
-  --color-bg-raised: #F7EFE9;
+  --color-bg-tan: var(--tan-500);
   --color-text-primary: var(--neutral-900);
   --color-text-inverse: #FFFFFF;
   --color-text-muted: var(--neutral-300);
@@ -38,7 +39,6 @@
 
   /* Radii, borders, shadows */
   --radius-sm: 4px;
-  --radius-md: 12px;
   --radius-lg: 24px;
   --radius-pill: 90px;
   --border-width: 0.5px;
