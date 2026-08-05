@@ -39,3 +39,28 @@ measured precisely.
 **Dashed connector lines and stepping-stone path (section 3) and the icon-to-icon dashed line
 (section 4) were not built** — these are part of the placeholdered illustration
 (`before-after-bridge-scene`, one icon placeholder per step) rather than reproduced in CSS.
+*(This whole section was deleted and rebuilt this pass — see below; the note above is kept
+for history.)*
+
+## Sections 3 & 4 rebuild (real Figma frame this pass)
+
+Both sections now come from Figma (`94:15081` / `94:16327` / `94:16443`), so most values are
+exact measurements again. Two real guesses:
+
+**Grid background vignette dropped.** Figma masks the shared grid-line background with a
+radial gradient (SVG `radialGradient`, matrix-transformed ellipse ~117×56px centered on the
+frame) that fades the grid to solid tan away from center. Inverting that matrix by hand gave an
+ambiguous result — depending on how the affine transform is read, the visible region is either a
+tiny central patch or nearly the whole frame. Rather than guess, I cropped the actual Figma
+screenshot at both corners and the center: the grid lines are clearly and fairly uniformly
+visible in the corners, not faded out. Built the grid without any vignette layer (uniform
+visibility, same as the hero's grid) since that matches what the screenshot actually shows.
+
+**Process container height not centered/scaled from Figma.** In Figma, the "Grid Background"
+wrapper sits at `left:0, top:0` and exactly matches the 1440×800 frame (no centering transform,
+unlike the hero's grid). Since the built section is fluid-width and its height is content-driven
+(not a fixed 800px — see the no-fixed-heights note in `design/tokens.md`), the grid wrapper is
+centered horizontally (`left:50%; transform:translateX(-50%)`, fixed at Figma's 1440px reference
+width) and stretched to `height:100%` of the actual section rather than a fixed 800px, so it
+still covers section 4's taller (card-inclusive) content and section 3's shorter placeholder
+content reasonably well. The two tile positions inside keep their literal Figma px offsets.

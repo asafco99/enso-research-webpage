@@ -17,25 +17,19 @@ already committed in `reference/` or downloaded directly from Figma's export URL
 `GUESSES.md` for the two spots where the real file's proportions didn't exactly match Figma's
 stated layer dimensions).
 
-Sections 3–4 have no Figma source (screenshot-only), so every illustration/icon is a placeholder:
+Sections 3 & 4 now come from a real Figma frame (`94:15081`, sub-frames `94:16327` /
+`94:16443`) — the previous screenshot-only placeholders (icon-warning, icon-check,
+before-after-bridge-scene, and the accordion's icon-map-pin/search/chat/shield) are
+deleted along with the old markup that used them; section 3's real Before & After
+content still doesn't exist in Figma yet, so it's a text-only placeholder with no image
+slots.
 
-| Slot (`data-asset`) | Section | Aspect | Desktop rendered | Format | Status |
-|---|---|---|---|---|---|
-| icon-warning (×4) | 3 | 1:1 | 24×24 | SVG/PNG | needed |
-| icon-check (×4) | 3 | 1:1 | 24×24 | SVG/PNG | needed |
-| karma-boomerang-icon | 3 | 210:165 | 210×165 | PNG/WebP | needed |
-| before-after-bridge-scene | 3 | 1415:300 | full-width | PNG/WebP | needed |
-
-Section 4 was rebuilt as an accordion (handoff component from a different project, no Figma
-frame — see `design/tokens.md` note). It reuses the icons above at chip size instead of needing
-new exports:
-
-| Slot (`data-asset`) | Section | Aspect | Desktop rendered | Format | Status |
-|---|---|---|---|---|---|
-| icon-map-pin (Understands the community) | 4 | 1:1 | 20×20 in 44×44 chip | SVG (existing) | resolved |
-| icon-search (Finds conversations) | 4 | 1:1 | 20×20 in 44×44 chip | SVG (existing) | resolved |
-| icon-chat (Contributes answers) | 4 | 1:1 | 20×20 in 44×44 chip | SVG (existing) | resolved |
-| icon-shield (Earns trust) | 4 | 1:1 | 20×20 in 44×44 chip | SVG (existing) | resolved |
+| Slot (`data-asset`) | Section | Aspect | Desktop rendered | Source | Format | Status |
+|---|---|---|---|---|---|---|
+| asset-01 (Discover) | 4 | 1:1 | 204×204 | `assets/asset-01.png`, provided directly (612×612, exact 3x match for Figma's 204px layer) | PNG | resolved |
+| asset-02 (Contribute) | 4 | 1:1 | 204×204 | `assets/asset-02.png`, provided directly (612×612, exact 3x match) | PNG | resolved |
+| asset-03 (Grow) | 4 | 1:1 | 204×204 | `assets/asset-03.png`, provided directly (612×612, exact 3x match) | PNG | resolved |
+| grid background (hori/verti, ×2 tiles) | 3 & 4 (shared) | — | full-bleed decorative | `assets/grid/hori-lines-c/d.svg`, `verti-lines-c/d.svg`, downloaded from Figma (`get_design_context` asset URLs on node 94:16443) — same technique as the hero's grid, retinted (`#E2D0A1` stroke vs. hero's `#F2EBE2`) to sit on the new tan background | SVG | resolved |
 
 ## Export notes
 

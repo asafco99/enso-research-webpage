@@ -27,42 +27,24 @@
 2. Trust is earned through consistent contribution, not advertising.
 3. Without karma, brands struggle to participate in the conversation.
 
-## Section 3 — Before & After
+## Section 3 — Before & After (placeholder)
 
-**H2:** From friction to *pipeline.*
+Temporary placeholder — the real Before & After content hasn't been designed yet. Figma
+node `94:16327`.
 
-**Subhead:** One agent. Eleven subreddits. Real impact.
+**H2:** PLACEHOLDER BEFORE & AFTER SECTION
 
-**Before label:** BEFORE
+**CTA:** Read the research →
 
-**Before items:**
-1. Hard to discover relevant conversations
-2. Hard to earn trust
-3. Hard to gain visibility
-4. Hard to influence pipeline
+## Section 4 — An AI agent that earns trust before it earns attention
 
-**Center label:** KARMA BOOMERANG
+Figma node `94:16443`.
 
-**Center tagline:** Give value. Earn karma.<br>It comes back stronger.
+**H2:** An AI agent that earns trust *before* it earns attention
 
-**After items:**
-1. AI identifies high-value opportunities
-2. AI builds reputation through valuable contributions
-3. Contributions remain visible and accumulate karma
-4. Credibility converts into inbound demand
+**Cards:**
+1. Discover — The agent identifies relevant subreddits and discussions where the brand can contribute naturally and credibly.
+2. Contribute — The agent writes contextual responses that prioritize value over promotion to build trust with the community.
+3. Grow — As credibility grows, contributions reach more people and increase the chances of AI citations and inbound opportunities.
 
-## Section 4 — How it works
-
-**H2:** How it comes to *life.*
-
-**Subhead:** Our agent operates like a real contributor, at scale.
-
-**Steps:**
-1. Understands the community — Analyzes each subreddit's rules, tone, and ongoing discussions.
-2. Finds relevant conversations — Identifies questions where it can genuinely help.
-3. Contributes valuable answers — Writes context-aware responses instead of promotional messages.
-4. Earns trust over time — Karma compounds into visibility, credibility, and inbound demand.
-
-**Banner:** Real contribution.<br>Real results.<br>No shortcuts.
-
-**Banner CTA:** Read the research →
+**CTA:** Read the research →
