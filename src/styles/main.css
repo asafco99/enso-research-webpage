@@ -381,6 +381,11 @@ img {
 .before-after__canvas {
   position: relative;
   width: 100%;
+  /* Establishes a block formatting context so .before-after__content's
+     margin (mobile card spacing) is contained within the canvas instead of
+     collapsing through it and leaking out as blank space before/after the
+     section (revealing the page's default white instead of --color-bg-base). */
+  overflow: hidden;
 }
 
 .before-after__bg {
@@ -394,6 +399,10 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.before-after__grid {
+  display: none;
 }
 
 .before-after__content {
@@ -516,6 +525,10 @@ img {
     opacity: 0.5;
   }
 
+  .before-after__subhead {
+    font-size: 16px;
+  }
+
   .before-after__content {
     margin: 48px 20px;
     padding: 32px 24px;
@@ -588,7 +601,75 @@ img {
 
 @media (min-width: 1024px) {
   .before-after__canvas {
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 1200 / 720;
+  }
+
+  .before-after__grid {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: calc(50% - 0.12px);
+    transform: translate(-50%, -50%);
+    width: 1726px;
+    height: 1014px;
+    z-index: 0;
+  }
+
+  .before-after__grid-tile {
+    position: absolute;
+    top: 93px;
+    width: 1081.677px;
+    height: 834.84px;
+  }
+
+  .before-after__grid-tile--a {
+    left: 942.8px;
+  }
+
+  .before-after__grid-tile--b {
+    left: -138.88px;
+  }
+
+  .before-after__grid-hori {
+    position: absolute;
+    left: 0;
+    top: 19.4px;
+    width: 1081.677px;
+    height: 809.275px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .before-after__grid-hori img {
+    width: 809.275px;
+    height: 1081.68px;
+    transform: rotate(-90deg);
+  }
+
+  .before-after__grid-verti {
+    position: absolute;
+    left: 33.5px;
+    top: 0;
+    height: 834.84px;
+  }
+
+  .before-after__grid-tile--a .before-after__grid-verti {
+    width: 1040.24px;
+  }
+
+  .before-after__grid-tile--a .before-after__grid-verti img {
+    width: 1040.24px;
+    height: 834.84px;
+  }
+
+  .before-after__grid-tile--b .before-after__grid-verti {
+    width: 1807.31px;
+  }
+
+  .before-after__grid-tile--b .before-after__grid-verti img {
+    width: 1807.31px;
+    height: 834.84px;
   }
 
   .before-after__content {
@@ -719,8 +800,84 @@ img {
 
 .process {
   position: relative;
-  background: var(--color-bg-tan) url("../../assets/grid-bg-section-4.png") center -12px repeat;
+  overflow: hidden;
+  background: var(--color-bg-tan);
   padding-block: var(--section-py);
+}
+
+.process__grid {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  transform: translateX(-50%);
+  width: 1440px;
+  height: 100%;
+  z-index: 0;
+}
+
+.process__grid-tile {
+  position: absolute;
+  top: 57.36px;
+  width: 1081.677px;
+  height: 834.84px;
+}
+
+.process__grid-tile--a {
+  left: 679.8px;
+}
+
+.process__grid-tile--b {
+  left: -401.88px;
+}
+
+.process__grid-hori {
+  position: absolute;
+  left: 0;
+  top: 19.4px;
+  width: 1081.677px;
+  height: 809.275px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.process__grid-hori img {
+  width: 809.275px;
+  height: 1081.68px;
+  transform: rotate(-90deg);
+}
+
+.process__grid-verti {
+  position: absolute;
+  left: 33.5px;
+  top: 0;
+  width: 1040.244px;
+  height: 834.84px;
+}
+
+.process__grid-verti img {
+  width: 1040.244px;
+  height: 834.84px;
+}
+
+/* Rectangle 31 (Figma): a radial-gradient fade from fully transparent at the
+   center to solid --tan-500 at the edges, sitting on top of the grid lines
+   so they read as barely-there in the middle and fully hidden toward the
+   section's edges. Reproduced from the frame's SVG radialGradient
+   (gradientTransform matrix(8.6649e-13, 55.935, -117.33, -3.5863e-13, 720, 401)
+   over a 1440x802 canvas) — that matrix decomposes to an ellipse centered at
+   (50%, 50%) with a horizontal radius of 1173.3px (81.48% of 1440) and a
+   vertical radius of 559.35px (69.75% of 802), expressed below as
+   viewport-independent percentages so it scales with the section. */
+.process__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 81.48% 69.75% at 50% 50%,
+    rgba(237, 226, 196, 0) 0%,
+    rgba(237, 226, 196, 1) 100%
+  );
 }
 
 .process__container {
