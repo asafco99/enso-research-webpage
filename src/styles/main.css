@@ -365,11 +365,11 @@ img {
 }
 
 /* Section 3 — Before & After
-   Desktop-accurate values only (node 94:17423) — no mobile/tablet comp for this
-   diagram yet; that pass is handled separately. The background image establishes
-   the section's height via its own intrinsic aspect ratio (a normal flowed element,
-   same technique as .problem__media img), and the title + diagram are positioned on
-   top of it as a genuine overlay per CLAUDE.md's absolute-positioning exception. */
+   Mobile: a plain stacked list (Before pill, 3 crosses, flame, 3 checks, After
+   pill) over the portrait mobile background — no Figma mobile comp exists for
+   this diagram, so this is a deliberately simple, not pixel-sourced, layout.
+   Desktop (≥1024px, node 94:17423): exact pixel values from get_metadata,
+   restoring the precise diagram overlay on the landscape background image. */
 
 .before-after {
   background: var(--color-bg-base);
@@ -381,20 +381,26 @@ img {
 }
 
 .before-after__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   display: block;
+}
+
+.before-after__bg img {
   width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
+  height: 100%;
+  object-fit: cover;
 }
 
 .before-after__content {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 36px;
-  padding-block: var(--section-py);
+  gap: 24px;
+  padding: 64px 24px 48px;
 }
 
 .before-after__title {
@@ -418,9 +424,11 @@ img {
 
 .before-after__diagram {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
   width: 100%;
-  max-width: 1200px;
+  max-width: 320px;
 }
 
 .before-after__pill {
@@ -439,29 +447,22 @@ img {
   letter-spacing: -0.3px;
   color: var(--neutral-1000);
   text-align: center;
-}
-
-.before-after__pill--before {
-  margin-top: 79px;
-  margin-left: 30px;
-}
-
-.before-after__pill--after {
-  margin-top: 75px;
-  margin-left: 31px;
+  align-self: center;
 }
 
 .before-after__col {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  flex-shrink: 0;
-  width: 140px;
-  text-align: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
 }
 
 .before-after__col p {
   margin: 0;
+  flex: 1 0 0;
+  width: auto;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 15px;
@@ -475,6 +476,7 @@ img {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  order: -1;
   width: 24px;
   height: 24px;
   border-radius: var(--radius-sm);
@@ -489,95 +491,215 @@ img {
 }
 
 .before-after__line {
-  width: 1px;
-  flex-shrink: 0;
-  background-image: linear-gradient(var(--neutral-1000) 50%, transparent 50%);
-  background-size: 1px 8px;
-  background-repeat: repeat-y;
-}
-
-.before-after__col--1 {
-  padding-top: 30px;
-  gap: 19px;
-  margin-left: -20px;
-}
-
-.before-after__col--1 p {
-  width: 130px;
-}
-
-.before-after__col--1 .before-after__line {
-  height: 111px;
-}
-
-.before-after__col--2 {
-  padding-top: 82px;
-  gap: 15px;
-  margin-left: -55px;
-}
-
-/* Figma sets each label's own text-box width, which controls where it wraps —
-   narrower than the 140px column in several cases. Reproduced per-column rather
-   than left to the browser's default wrap at the full column width. */
-.before-after__col--2 p {
-  width: 82px;
-}
-
-.before-after__col--3 {
-  padding-top: 70px;
-  gap: 15px;
-  margin-left: -45px;
-}
-
-.before-after__col--2 .before-after__line,
-.before-after__col--3 .before-after__line,
-.before-after__col--4 .before-after__line,
-.before-after__col--5 .before-after__line,
-.before-after__col--6 .before-after__line {
-  height: 69px;
+  display: none;
 }
 
 .before-after__flame {
   flex-shrink: 0;
-  width: 285px;
-  margin-top: 8.5px;
-  margin-left: -32.5px;
+  width: 96px;
+  margin: 4px auto;
 }
 
-.before-after__col--4 {
-  padding-top: 20px;
-  gap: 16px;
-  margin-left: -12.5px;
+/* ============================================================
+   Desktop — ≥1024px (exact Figma diagram overlay)
+   ============================================================ */
+
+@media (min-width: 1024px) {
+  .before-after__canvas {
+    aspect-ratio: 3 / 2;
+  }
+
+  .before-after__content {
+    position: absolute;
+    inset: 0;
+    gap: 36px;
+    padding: var(--section-py) 0 0;
+  }
+
+  .before-after__icon {
+    order: 0;
+  }
+
+  .before-after__diagram {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+    max-width: 1200px;
+  }
+
+  .before-after__pill--before {
+    margin-top: 79px;
+    margin-left: 30px;
+  }
+
+  .before-after__pill--after {
+    margin-top: 75px;
+    margin-left: 31px;
+  }
+
+  .before-after__col {
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 140px;
+    text-align: center;
+  }
+
+  .before-after__col p {
+    width: 140px;
+  }
+
+  .before-after__line {
+    display: block;
+    width: 1px;
+    flex-shrink: 0;
+    background-image: linear-gradient(var(--neutral-1000) 50%, transparent 50%);
+    background-size: 1px 8px;
+    background-repeat: repeat-y;
+  }
+
+  .before-after__col--1 {
+    padding-top: 30px;
+    gap: 19px;
+    margin-left: -20px;
+  }
+
+  .before-after__col--1 p {
+    width: 130px;
+  }
+
+  .before-after__col--1 .before-after__line {
+    height: 111px;
+  }
+
+  .before-after__col--2 {
+    padding-top: 82px;
+    gap: 15px;
+    margin-left: -55px;
+  }
+
+  /* Figma sets each label's own text-box width, which controls where it wraps —
+     narrower than the 140px column in several cases. Reproduced per-column rather
+     than left to the browser's default wrap at the full column width. */
+  .before-after__col--2 p {
+    width: 82px;
+  }
+
+  .before-after__col--3 {
+    padding-top: 70px;
+    gap: 15px;
+    margin-left: -45px;
+  }
+
+  .before-after__col--2 .before-after__line,
+  .before-after__col--3 .before-after__line,
+  .before-after__col--4 .before-after__line,
+  .before-after__col--5 .before-after__line,
+  .before-after__col--6 .before-after__line {
+    height: 69px;
+  }
+
+  .before-after__flame {
+    width: 285px;
+    margin-top: 8.5px;
+    margin-left: -32.5px;
+  }
+
+  .before-after__col--4 {
+    padding-top: 20px;
+    gap: 16px;
+    margin-left: -12.5px;
+  }
+
+  .before-after__col--5 {
+    padding-top: 28px;
+    gap: 16px;
+    margin-left: -20px;
+  }
+
+  .before-after__col--5 p {
+    width: 101px;
+  }
+
+  .before-after__col--6 {
+    padding-top: 40px;
+    gap: 16px;
+    margin-left: -20px;
+  }
+
+  .before-after__col--6 p {
+    width: 124px;
+  }
 }
 
-.before-after__col--5 {
-  padding-top: 28px;
-  gap: 16px;
-  margin-left: -20px;
-}
-
-.before-after__col--5 p {
-  width: 101px;
-}
-
-.before-after__col--6 {
-  padding-top: 40px;
-  gap: 16px;
-  margin-left: -20px;
-}
-
-.before-after__col--6 p {
-  width: 124px;
-}
-
-/* Sections 3 & 4 — shared "process" section shell */
+/* Section 4 — shared "process" section shell + grid decoration */
 
 .process {
+  position: relative;
+  overflow: hidden;
   background: var(--color-bg-tan);
   padding-block: var(--section-py);
 }
 
+.process__grid {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 1440px;
+  height: 100%;
+  z-index: 0;
+}
+
+.process__grid-tile {
+  position: absolute;
+  top: 57.36px;
+  width: 1081.677px;
+  height: 834.84px;
+}
+
+.process__grid-tile--a {
+  left: 679.8px;
+}
+
+.process__grid-tile--b {
+  left: -401.88px;
+}
+
+.process__grid-hori {
+  position: absolute;
+  left: 0;
+  top: 19.4px;
+  width: 1081.677px;
+  height: 809.275px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.process__grid-hori img {
+  width: 809.275px;
+  height: 1081.68px;
+  transform: rotate(-90deg);
+}
+
+.process__grid-verti {
+  position: absolute;
+  left: 33.5px;
+  top: 0;
+  width: 1040.244px;
+  height: 834.84px;
+}
+
+.process__grid-verti img {
+  width: 1040.244px;
+  height: 834.84px;
+}
+
 .process__container {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;

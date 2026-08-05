@@ -9,7 +9,7 @@ shifting anything.
 |---|---|---|---|---|---|---|
 | nav logo | 1 | 3.53:1 (Figma) / 3.74:1 (file) | 53×~14px | — | PNG (`reference/enso-logo-black.png`, pre-existing) | resolved |
 | hero main-asset | 1 | 477:377 | 477×377 | — | PNG (`reference/main-asset.png`, pre-existing, exact 2x match) | resolved |
-| problem-image | 2 | 586:416 | 582×413 | — | PNG (`assets/problem-image.png`, downloaded from live Figma export this pass) | resolved |
+| problem-image | 2 | 586:416 | 582×413 | — | PNG (`assets/problem-image-new.png`, replaces the earlier `assets/problem-image.png` export per direction) | resolved |
 | bullet X icon (×3) | 2 | 1:1 | 24×24 box, ~11.5px glyph | — | SVG (`assets/icon-x.svg`, downloaded from live Figma export this pass) | resolved |
 
 No placeholders were needed for sections 1–2 — every image slot resolved to a real asset, either
@@ -29,7 +29,7 @@ content landed this pass — no image placeholders left in that section.
 | asset-02 (Contribute) | 4 | 1:1 | 204×204 | `assets/asset-02.png`, provided directly (612×612, exact 3x match) | PNG | resolved |
 | asset-03 (Grow) | 4 | 1:1 | 204×204 | `assets/asset-03.png`, provided directly (612×612, exact 3x match) | PNG | resolved |
 | grid background (hori/verti, ×2 tiles) | 3 & 4 (shared) | — | full-bleed decorative | `assets/grid/hori-lines-c/d.svg`, `verti-lines-c/d.svg`, downloaded from Figma (`get_design_context` asset URLs on node 94:16443) | SVG | **not in use** — pulled from the build (see `GUESSES.md`): without Figma's radial-gradient vignette the grid read far too visible/busy against the tan background. Files kept for a future pass that reproduces the vignette properly. |
-| before-after background (bridge/cliffs/spheres scene) | 3 | 3:2 (2400×1600) | 100% container width, height auto | `assets/background-image-before-after.png`, provided directly by the designer this pass (desktop). A cropped mobile variant (`reference/background-image-before-after-mobile.png`) was also provided — not wired up yet, out of scope for this (desktop) pass. | PNG | resolved |
+| before-after background (bridge/cliffs/spheres scene) | 3 | desktop 3:2 (2400×1600), mobile 2:3 (1024×1536) | 100% width; desktop canvas height via `aspect-ratio: 3/2`, mobile canvas sized to its content | `assets/background-image.png` (desktop, ≥1024px) and `assets/background-image-before-after-mobile.png` (mobile, <1024px), swapped via a `<picture>`/`<source media>` breakpoint. Both absolutely positioned (`inset: 0; object-fit: cover`) — neither is the element that establishes the canvas's height. | PNG | resolved |
 | flame/portal graphic (center of bridge) | 3 | 3:2 (285×190 rendered) | 285×190 | `assets/flame-portal.png`, downloaded from Figma's export (`get_design_context` node 94:17423 → "ChatGPT Image..." layer) — the pre-cropped/transparent variant, not the 1536×1024 raw source | PNG | resolved |
 | diagram check icon (×3) | 3 | 1:1 | 24×24 box, ~13.8×10.3px glyph | `assets/icon-check.svg`, downloaded from live Figma export this pass | SVG | resolved |
 | diagram ✕ icon (×3) | 3 | 1:1 | 24×24 box, ~11.5px glyph | reuses the existing `assets/icon-x.svg` from section 2 — confirmed byte-identical against Figma's export for this node, not a new asset | SVG | resolved |
