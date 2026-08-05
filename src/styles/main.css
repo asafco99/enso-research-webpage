@@ -8,6 +8,9 @@ body {
   margin: 0;
   font-family: var(--font-display);
   color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 img {
@@ -500,6 +503,85 @@ img {
   margin: 4px auto;
 }
 
+/* Mobile/tablet only (<1024px) — the "Before"/"After" pills become plain
+   caption labels sitting right above their own group of three rows (matching
+   the flex `order` below, not DOM order), the flame graphic is dropped ("it
+   doesn't support the idea" at this size), the whole content block becomes a
+   translucent white card so the (dimmed) background photo doesn't fight with
+   text legibility, and a simple border-top on the "After" label doubles as
+   the separator between the two groups — no new markup needed for any of
+   this. None of these values are Figma-sourced (see GUESSES.md). */
+@media (max-width: 1023.98px) {
+  .before-after__bg img {
+    opacity: 0.5;
+  }
+
+  .before-after__content {
+    margin: 48px 20px;
+    padding: 32px 24px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 8px 24px rgba(30, 22, 15, 0.12);
+  }
+
+  .before-after__pill {
+    display: block;
+    align-self: flex-start;
+    width: auto;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 12px;
+    line-height: normal;
+    letter-spacing: 0.36px;
+    text-transform: uppercase;
+    color: var(--neutral-900);
+  }
+
+  .before-after__pill--before {
+    order: 0;
+  }
+
+  .before-after__col--1 {
+    order: 1;
+  }
+
+  .before-after__col--2 {
+    order: 2;
+  }
+
+  .before-after__col--3 {
+    order: 3;
+  }
+
+  .before-after__pill--after {
+    order: 4;
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border-callout);
+  }
+
+  .before-after__col--4 {
+    order: 5;
+  }
+
+  .before-after__col--5 {
+    order: 6;
+  }
+
+  .before-after__col--6 {
+    order: 7;
+  }
+
+  .before-after__flame {
+    display: none;
+  }
+}
+
 /* ============================================================
    Desktop — ≥1024px (exact Figma diagram overlay)
    ============================================================ */
@@ -529,12 +611,12 @@ img {
   }
 
   .before-after__pill--before {
-    margin-top: 79px;
+    margin-top: 55px;
     margin-left: 30px;
   }
 
   .before-after__pill--after {
-    margin-top: 75px;
+    margin-top: 51px;
     margin-left: 31px;
   }
 
@@ -637,64 +719,8 @@ img {
 
 .process {
   position: relative;
-  overflow: hidden;
-  background: var(--color-bg-tan);
+  background: var(--color-bg-tan) url("../../assets/grid-bg-section-4.png") center -12px repeat;
   padding-block: var(--section-py);
-}
-
-.process__grid {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  transform: translateX(-50%);
-  width: 1440px;
-  height: 100%;
-  z-index: 0;
-}
-
-.process__grid-tile {
-  position: absolute;
-  top: 57.36px;
-  width: 1081.677px;
-  height: 834.84px;
-}
-
-.process__grid-tile--a {
-  left: 679.8px;
-}
-
-.process__grid-tile--b {
-  left: -401.88px;
-}
-
-.process__grid-hori {
-  position: absolute;
-  left: 0;
-  top: 19.4px;
-  width: 1081.677px;
-  height: 809.275px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.process__grid-hori img {
-  width: 809.275px;
-  height: 1081.68px;
-  transform: rotate(-90deg);
-}
-
-.process__grid-verti {
-  position: absolute;
-  left: 33.5px;
-  top: 0;
-  width: 1040.244px;
-  height: 834.84px;
-}
-
-.process__grid-verti img {
-  width: 1040.244px;
-  height: 834.84px;
 }
 
 .process__container {
