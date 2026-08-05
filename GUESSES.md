@@ -128,11 +128,21 @@ but flagging it since it reads like it might be a copy oversight worth confirmin
 designer (a "before → after" diagram usually pairs 1:1 with the "Before" side's three distinct
 labels).
 
-**Desktop-only this pass.** All of the above uses fixed px values tuned to the 1200px container
-width — confirmed explicitly with the requester before starting ("you have to do it on desktop
-first"). No mobile/tablet layout was attempted for this section; the diagram overlay (title,
-pills, six callouts, connector lines, flame) is unstyled below `1024px` and will render at its
-desktop size regardless of viewport. The mobile background asset
-(`assets/background-image-before-after-mobile.png`, moved into `assets/` this pass) is committed
-but not yet referenced anywhere — wiring it up, and building a stacked mobile diagram layout to
-go with it, is a follow-up pass.
+**Desktop (≥1024px) uses the exact Figma pixel values above**, confirmed explicitly with the
+requester before starting ("you have to do it on desktop first").
+
+**Mobile/tablet (<1024px) is a deliberately simple, non-Figma-sourced layout** — there's no
+mobile comp for this diagram. Per explicit direction ("make the most simple mobile version...
+literally take the before and after, put it as a list with before and after and the X and V"),
+it's built as one plain stacked list in DOM order (Before pill, three ✕ rows, flame graphic,
+three ✓ rows, After pill), each row just an icon + label reusing `.problem__list`'s icon-then-
+text pattern (`order: -1` on the icon, reset to `order: 0` at desktop where the icon belongs
+*between* the label and the dashed line, not before it). The dashed connector lines are hidden
+below `1024px` — they're calibrated to land on specific rock formations in the landscape
+background image, which don't exist in the portrait crop. The portrait mobile background
+(`assets/background-image-before-after-mobile.png`, 2:3) is now wired up via a `<picture>`
+element's `<source>` swap at the same `1024px` breakpoint. Unlike desktop (where the canvas's
+`aspect-ratio: 3/2` deliberately preserves extra blank canyon depth below the content, per the
+note above), the mobile canvas has no `aspect-ratio` at all — it sizes to its content's natural
+height, with the background image absolutely filling that box via `object-fit: cover`, since
+there's no equivalent "extra depth" spec to preserve at this breakpoint.
